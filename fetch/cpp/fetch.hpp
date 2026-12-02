@@ -5,10 +5,9 @@
 #include <stdio.h>
 #ifndef CUTILS_CPP_FETCH__
 #define CUTILS_CPP_FETCH__
-
-#define TODO_NAME TODO_NAME
+namespace cutils::fetch {
 #define CUTILS_CPP_FETCH_RET_ERR(code) return (err = code)
-class TODO_NAME
+class Fetcher
 {
     std::filesystem::path (*path_generator)();
     CURL* curl;
@@ -45,7 +44,7 @@ public:
 
     // will throw std::runtime_error if fails to initialize an easy handle
     // NEEDS LIBCURL TO BE INITIALIZED!!!!
-    TODO_NAME(uint32_t flags = 0) : 
+    Fetcher(uint32_t flags = 0) : 
     path_generator{nullptr},
     flags{flags}
     {
@@ -54,25 +53,25 @@ public:
             throw std::runtime_error{"Failed to initialize curl"};
     }
 
-    TODO_NAME& add_flags(uint32_t a_flags)
+    Fetcher& add_flags(uint32_t a_flags)
     {
         flags |= a_flags;
         return *this;
     }
 
-    TODO_NAME& remove_flags(uint32_t r_flags)
+    Fetcher& remove_flags(uint32_t r_flags)
     {
         flags &= ~r_flags;
         return *this;
     }
 
-    TODO_NAME& set_flags(uint32_t s_flags)
+    Fetcher& set_flags(uint32_t s_flags)
     {
         flags = s_flags;
         return *this;
     }
 
-    TODO_NAME& set_path_generator(std::filesystem::path (*s_path_generator)())
+    Fetcher& set_path_generator(std::filesystem::path (*s_path_generator)())
     {
         path_generator = s_path_generator;
         return *this;
@@ -140,11 +139,12 @@ public:
         return std::ifstream{};
     }
     
-    ~TODO_NAME()
+    ~Fetcher()
     {
         if(curl)
             curl_easy_cleanup(curl);
     }
 };
+}
 #undef CUTILS_CPP_FETCH_RET_ERR
 #endif // CUTILS_CPP_FETCH__

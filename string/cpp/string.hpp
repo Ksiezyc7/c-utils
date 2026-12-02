@@ -3,6 +3,7 @@
 #include <string_view>
 #ifndef CUTILS_CPP_STRING__
 #define CUTILS_CPP_STRING__
+namespace cutils::string {
 template<typename T>
 class basic_string_split_iterator
 {
@@ -158,5 +159,6 @@ constexpr std::basic_string_view<T> strip(std::basic_string_view<T> source, cons
 {
 
     return lstrip(rstrip(source, characters), characters);
+}
 }
 #endif CUTILS_CPP_STRING__

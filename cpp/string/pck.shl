@@ -1,0 +1,2 @@
+|cutils.string|String manipulation utils for C/C++
+*:cpp|cpputils/string.hpp:https://raw.githubusercontent.com/Ksiezyc7/c-utils/refs/heads/master/cpp/string/split.hpp

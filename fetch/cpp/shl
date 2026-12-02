@@ -1,0 +1,2 @@
+|cutils.fetch|A simple library for fetching files based on libcurl
+*:cpp|cpputils/string.hpp:ROOT/fetch/cpp/fetch.hpp

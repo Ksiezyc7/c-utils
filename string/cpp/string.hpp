@@ -1,7 +1,8 @@
 #include <array>
 #include <cstddef>
 #include <string_view>
-#pragma once
+#ifndef CUTILS_CPP_STRING__
+#define CUTILS_CPP_STRING__
 template<typename T>
 class basic_string_split_iterator
 {
@@ -158,3 +159,4 @@ constexpr std::basic_string_view<T> strip(std::basic_string_view<T> source, cons
 
     return lstrip(rstrip(source, characters), characters);
 }
+#endif CUTILS_CPP_STRING__
